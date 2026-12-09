@@ -13,6 +13,8 @@
     --parch:#e7dcbf; --parch2:#e9dec0; --parch3:#e5d8b4;
     --ink:#160f06; --dim:#7a6a4c; --body:#4a3d28;
     --red:#b1402f; --violet:#5b4b8a;
+    /* product-studio backdrop for the live renders (dark seamless sweep, same values as STUDIO in the script) */
+    --studio:#040a14; --studio-lift:#0e1420; --studio-ink:#b9b0d8;
     --cur-star: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2222%22%20height%3D%2222%22%3E%3Cpath%20d%3D%22M11%202%20L12.6%209.4%20L20%2011%20L12.6%2012.6%20L11%2020%20L9.4%2012.6%20L2%2011%20L9.4%209.4%20Z%22%20fill%3D%22%23160f06%22%20fill-opacity%3D%220.66%22%2F%3E%3C%2Fsvg%3E') 11 11, auto;
     --cur-point: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2230%22%20height%3D%2230%22%3E%3Cpath%20d%3D%22M15%202%20L18%2012%20L28%2015%20L18%2018%20L15%2028%20L12%2018%20L2%2015%20L12%2012%20Z%22%20fill%3D%22%235b4b8a%22%20stroke%3D%22white%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E') 15 15, pointer;
   }
@@ -46,10 +48,13 @@
 
   /* ---------- desktop stage ---------- */
   #stage{position:relative;height:calc(100vh - 81px);height:calc(100dvh - 81px);min-height:560px;overflow:hidden;}
+  #stage{background:var(--studio);z-index:61;} /* above the paper grain and page vignette: the studio has its own */
   #stagehost{position:absolute;inset:0;}
+  /* studio vignette: shared by every host the canvas is moved into */
+  #stagehost::after,.mview[data-view]::after,#ihhost::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(130% 105% at 50% 44%, transparent 52%, rgba(1,3,8,.55));}
   #stagehost canvas{display:block;cursor:grab;}
   #stagehost canvas:active{cursor:grabbing;}
-  .stage-eyebrow{position:absolute;top:22px;left:40px;z-index:5;display:flex;align-items:center;gap:10px;font:400 12px/1 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);pointer-events:none;}
+  .stage-eyebrow{position:absolute;top:22px;left:40px;z-index:5;display:flex;align-items:center;gap:10px;font:400 12px/1 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--studio-ink);pointer-events:none;}
   .stage-eyebrow .s{font-size:11px;}
 
   /* plaque */
@@ -59,14 +64,9 @@
   #plaque .cornertl{position:absolute;top:2px;left:4px;font:400 9px/1 'Courier Prime',monospace;color:rgba(42,32,20,.4);}
   #plaque .cornerbr{position:absolute;bottom:2px;right:5px;font:400 9px/1 'Courier Prime',monospace;color:rgba(42,32,20,.4);}
   #plaque .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--ink);padding-bottom:8px;}
-  #plaque .hd .t{font-family:'Cinzel',serif;font-weight:700;font-size:23px;color:var(--ink);}
   #plaque .hd .seal{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1.5px #000,1.5px 1.5px 0 rgba(42,32,20,.22);text-shadow:0 1px 1px rgba(0,0,0,.6);}
   #plaque .stars{font-size:13px;letter-spacing:3px;color:var(--red);}
   #plaque .cls{font:400 9.5px/1 'Courier Prime',monospace;letter-spacing:.13em;text-transform:uppercase;border-top:1px dashed var(--ink);border-bottom:1px dashed var(--ink);padding:6px 0;}
-  #plaque .flavor{margin:0;font-style:italic;font-size:13.5px;line-height:1.45;color:var(--body);min-height:39px;}
-  #plaque .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font:400 10px/1.5 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);}
-  #plaque .stats b{display:block;color:var(--ink);font-size:13px;letter-spacing:.04em;}
-  #plaque .hint{font:400 9px/1.6 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-top:1px dashed rgba(22,15,6,.3);padding-top:7px;}
 
   /* control rail */
   #rail{position:absolute;right:40px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:10px;}
@@ -80,8 +80,7 @@
   /* card fan */
   #fan{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:7;display:flex;align-items:flex-end;}
   .fancard{position:relative;width:96px;height:138px;margin:0 -13px;padding:5px;background:repeating-linear-gradient(45deg, rgba(50,30,10,.06) 0 1px, transparent 1px 5px),#ab9462;border:1.5px solid #000;border-radius:2px;box-shadow:0 10px 18px -10px rgba(40,30,16,.6), inset 0 0 18px rgba(44,26,8,.35);transform:rotate(var(--rot)) translateY(var(--ty));transform-origin:bottom center;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .4s,filter .4s;filter:saturate(.82);}
-  .fancard .fin{height:100%;border:1px solid #000;background:var(--parch2);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 4px 6px;gap:2px;}
-  .fancard .ft{font-family:'Cinzel',serif;font-weight:700;font-size:11.5px;color:var(--ink);letter-spacing:.02em;}
+  .fancard .fin{height:100%;border:1px solid #000;background:var(--parch2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 4px 6px;gap:14px;}
   .fancard .fseal{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700;border:2px solid #fff;box-shadow:0 0 0 1.5px #000;text-shadow:0 1px 1px rgba(0,0,0,.6);}
   .fancard .fseal svg{position:absolute;inset:-7px;width:54px;height:54px;transform:rotate(-90deg);}
   .fancard .fseal circle{fill:none;stroke:var(--violet);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;}
@@ -90,14 +89,14 @@
   .fancard:hover{transform:rotate(var(--rot)) translateY(calc(var(--ty) - 14px)) scale(1.05);filter:saturate(1);z-index:5;}
   .fancard.active{transform:rotate(0deg) translateY(-20px) scale(1.1);filter:saturate(1.06);box-shadow:0 16px 26px -12px rgba(40,30,16,.65), 0 0 0 2px var(--violet), inset 0 0 18px rgba(44,26,8,.3);z-index:6;}
 
-  #summonlbl{position:absolute;left:50%;top:24%;transform:translateX(-50%);z-index:6;font:700 12px/1 'Courier Prime',monospace;letter-spacing:.34em;text-transform:uppercase;color:var(--violet);opacity:0;transition:opacity .3s;pointer-events:none;}
+  #summonlbl{position:absolute;left:50%;top:24%;transform:translateX(-50%);z-index:6;font:700 12px/1 'Courier Prime',monospace;letter-spacing:.34em;text-transform:uppercase;color:var(--studio-ink);opacity:0;transition:opacity .3s;pointer-events:none;}
   #summonlbl.show{opacity:1;animation:blink 1.1s steps(2) infinite;}
   @keyframes blink{50%{opacity:.35;}}
 
-  #bootveil{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:var(--parch);transition:opacity .7s ease;font:400 12px/1 'Courier Prime',monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);}
+  #bootveil{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:var(--studio);transition:opacity .7s ease;font:400 12px/1 'Courier Prime',monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--studio-ink);}
   #bootveil.gone{opacity:0;pointer-events:none;}
   #bootveil .b{display:flex;flex-direction:column;align-items:center;gap:14px;}
-  #bootveil .star{color:var(--violet);font-size:26px;animation:spinstar 2.2s linear infinite;}
+  #bootveil .star{color:var(--studio-ink);font-size:26px;animation:spinstar 2.2s linear infinite;}
   @keyframes spinstar{to{transform:rotate(360deg);}}
 
   /* ---------- prints section (desktop) ---------- */
@@ -109,12 +108,10 @@
   .plate{position:relative;display:block;text-decoration:none;border-radius:2px;background:repeating-linear-gradient(45deg, rgba(50,30,10,.06) 0 1px, transparent 1px 5px),#ab9462;border:1.5px solid #000;box-shadow:0 12px 24px -12px rgba(40,30,16,.55), inset 0 0 34px rgba(44,26,8,.34);transform:perspective(950px) rotate(var(--rot));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform;}
   .plate .pin{margin:6px;border:1.5px solid #000;background:var(--parch2);padding:11px 11px 13px;display:flex;flex-direction:column;gap:9px;}
   .plate .phd{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1.5px solid #000;padding:5px 8px;background:var(--parch3);box-shadow:2px 2px 0 rgba(42,32,20,.28);}
-  .plate .phd .t{font-family:'Cinzel',serif;font-weight:700;font-size:16px;color:var(--ink);}
+  .plate .phd .k{font:400 9.5px/1 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
   .plate .phd .seal{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;border:1.5px solid #fff;box-shadow:0 0 0 1.5px #000;text-shadow:0 1px 1px rgba(0,0,0,.5);}
   .plate .win{position:relative;aspect-ratio:5/4;border:1px solid var(--ink);overflow:hidden;}
   .plate .win img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .3s;}
-  .plate .cap{margin:0;font-style:italic;font-size:12.5px;line-height:1.4;color:var(--body);}
-  .plate .foot{display:flex;justify-content:space-between;font:400 8.5px/1 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-top:1px dashed var(--ink);padding-top:7px;}
   #printback{display:inline-flex;align-items:center;gap:10px;margin-top:44px;padding:14px 26px;border-radius:2px;text-decoration:none;font:700 12px/1 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#f4ecd6;background:var(--ink);box-shadow:3px 3px 0 rgba(91,75,138,.6);transition:transform .25s,box-shadow .25s;}
   #printback:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(91,75,138,.85);}
 
@@ -148,20 +145,19 @@
     .mcard{position:relative;flex:1;display:flex;flex-direction:column;border-radius:2px;background:repeating-linear-gradient(45deg, rgba(50,30,10,.06) 0 1px, transparent 1px 5px),#ab9462;border:1.5px solid #000;box-shadow:0 14px 26px -14px rgba(40,30,16,.6), inset 0 0 28px rgba(44,26,8,.34);padding:6px;}
     .mcin{flex:1;display:flex;flex-direction:column;gap:8px;border:1.5px solid #000;background:var(--parch2);padding:11px 11px 12px;min-height:0;}
     .mhd{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px solid #000;padding:6px 10px;background:var(--parch3);box-shadow:2px 2px 0 rgba(42,32,20,.28);}
-    .mhd .t{font-family:'Cinzel',serif;font-weight:700;font-size:20px;color:var(--ink);}
+    .mhd .k{font:400 9px/1 'Courier Prime',monospace;letter-spacing:.13em;text-transform:uppercase;}
     .mhd .seal{flex:none;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1.5px #000;text-shadow:0 1px 1px rgba(0,0,0,.55);}
-    .mstars{display:flex;justify-content:flex-end;font-size:12px;letter-spacing:2px;color:var(--red);}
+    .mstars{font-size:13px;letter-spacing:2px;color:var(--red);}
     .mview{position:relative;flex:1;border:1px solid var(--ink);overflow:hidden;background:radial-gradient(circle at 50% 42%, #efe6cc, #e2d5b0 78%);min-height:0;touch-action:pan-y;}
+    .mview[data-view]{background:radial-gradient(90% 70% at 50% 42%, var(--studio-lift), var(--studio) 70%);}
     .mview img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease;}
     .mview img.poster.gone{opacity:0;}
-    .mview .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;}
+    .mview .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;z-index:2;}
     .mview .ring svg{width:54px;height:54px;transform:rotate(-90deg);}
-    .mview .ring circle{fill:none;stroke:var(--violet);stroke-width:4;stroke-dasharray:151;stroke-dashoffset:151;}
+    .mview .ring circle{fill:none;stroke:var(--studio-ink);stroke-width:4;stroke-dasharray:151;stroke-dashoffset:151;}
     .mview .expand{position:absolute;right:9px;bottom:9px;z-index:5;width:44px;height:44px;display:grid;place-items:center;background:var(--ink);color:#f4ecd6;border:1.5px solid #000;border-radius:2px;box-shadow:3px 3px 0 rgba(91,75,138,.6);font-size:19px;}
-    .mview .draghint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:400 9px/1 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);background:rgba(233,222,192,.85);padding:5px 9px;border:1px dashed rgba(22,15,6,.35);pointer-events:none;transition:opacity .5s;}
+    .mview .draghint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:400 9px/1 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);background:rgba(233,222,192,.85);padding:5px 9px;border:1px dashed rgba(22,15,6,.35);pointer-events:none;transition:opacity .5s;z-index:2;}
     .mcls{font:400 9px/1 'Courier Prime',monospace;letter-spacing:.13em;text-transform:uppercase;border-top:1px dashed var(--ink);border-bottom:1px dashed var(--ink);padding:6px 0;}
-    .mflavor{margin:0;font-style:italic;font-size:12.5px;line-height:1.4;color:var(--body);}
-    .mfoot{display:flex;justify-content:space-between;align-items:center;font:400 9px/1 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);}
     .mcount{position:absolute;top:-8px;right:6px;font:700 9px/1 'Courier Prime',monospace;letter-spacing:.12em;background:var(--ink);color:#f4ecd6;padding:4px 7px;border-radius:2px;box-shadow:2px 2px 0 rgba(91,75,138,.55);}
 
     /* intro + outro slides */
@@ -177,13 +173,13 @@
     .slide.outro .mailrow{font:400 11px/1.8 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);}
 
     /* in-hand overlay */
-    #inhand{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 90% at 50% 40%, #efe6cc, var(--parch) 70%);}
+    #inhand{position:fixed;inset:0;z-index:80;background:var(--studio);}
     #inhand.open{display:block;}
     #ihhost{position:absolute;inset:0;}
     #ihclose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:85;width:46px;height:46px;display:grid;place-items:center;background:var(--ink);color:#f4ecd6;border:1.5px solid #000;border-radius:2px;box-shadow:3px 3px 0 rgba(91,75,138,.6);font-size:18px;}
     #ihrecenter{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:85;display:inline-flex;align-items:center;gap:9px;padding:12px 20px;background:var(--parch2);color:var(--ink);border:1.5px solid #000;border-radius:2px;box-shadow:3px 3px 0 rgba(42,32,20,.35);font:700 11px/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;}
-    #ihtitle{position:absolute;top:calc(20px + env(safe-area-inset-top));left:16px;z-index:85;display:flex;align-items:center;gap:9px;font:400 11px/1 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);pointer-events:none;}
-    #ihgyro{position:absolute;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:85;font:400 9px/1 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);pointer-events:none;text-align:center;}
+    #ihtitle{position:absolute;top:calc(20px + env(safe-area-inset-top));left:16px;z-index:85;display:flex;align-items:center;gap:9px;font:400 11px/1 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--studio-ink);pointer-events:none;}
+    #ihgyro{position:absolute;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:85;font:400 9px/1 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--studio-ink);opacity:.8;pointer-events:none;text-align:center;}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -227,17 +223,8 @@
   <div id="plaque" class="out" aria-live="polite">
     <div class="inner">
       <span class="cornertl">+</span><span class="cornerbr">+</span>
-      <div class="hd"><span class="t" id="pq-title">—</span><span class="seal" id="pq-seal">·</span></div>
-      <div class="stars" id="pq-stars"></div>
+      <div class="hd"><span class="stars" id="pq-stars"></span><span class="seal" id="pq-seal">·</span></div>
       <div class="cls" id="pq-cls">[ — ]</div>
-      <p class="flavor" id="pq-flavor"></p>
-      <div class="stats">
-        <span>Triangles<b id="pq-tris">—</b></span>
-        <span>Materials<b id="pq-mats">—</b></span>
-        <span>Animated<b id="pq-anim">—</b></span>
-        <span>Source<b>Blender</b></span>
-      </div>
-      <div class="hint">drag · turn&nbsp;&nbsp;wheel · zoom<br>←/→ · next card&nbsp;&nbsp;M · material</div>
     </div>
   </div>
 
@@ -280,7 +267,7 @@
 <!-- ================= MOBILE: IN-HAND MODE ================= -->
 <div id="inhand">
   <div id="ihhost"></div>
-  <div id="ihtitle"><span>✦</span><span id="ihname">—</span></div>
+  <div id="ihtitle"><span>✦</span><span>in hand</span></div>
   <div id="ihgyro">tilt your phone — hold it like a figurine</div>
   <button id="ihrecenter">◎ re-center</button>
   <button id="ihclose" aria-label="Close">✕</button>
@@ -298,35 +285,34 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ============================== DATA ============================== */
 const MODELS = [
-  { id:'eagle',   file:'assets/models/eagle.glb',   title:'Eagle',   kanji:'鷲', ink:'#c2571f', stars:5, cls:'[ Modeling · Mythic ]',
-    flavor:'Black wings, gold ribbons — she was carved to watch the sky.', tris:'57.9k', mats:6,  anim:false, h:1.5,
+  { id:'eagle',   file:'assets/models/eagle.glb',   kanji:'✦', ink:'#c2571f', stars:5, cls:'[ Modeling · Mythic ]',
+    anim:false, h:1.5,
     poster:'assets/models/posters/eagle.webp' },
-  { id:'akbk',    file:'assets/models/akbk.glb',    title:'AKBK',    kanji:'紅', ink:'#b1402f', stars:4, cls:'[ Modeling · Legendary ]',
-    flavor:'A red ronin assembled from lacquer, cloth and stubborn geometry.', tris:'67.4k', mats:93, anim:false, h:1.5,
+  { id:'akbk',    file:'assets/models/akbk.glb',    kanji:'✦', ink:'#b1402f', stars:4, cls:'[ Modeling · Legendary ]',
+    anim:false, h:1.5,
     poster:'assets/models/posters/akbk.webp' },
-  { id:'chibi',   file:'assets/models/chibi.glb',   title:'Chibi',   kanji:'豆', ink:'#2f7d80', stars:3, cls:'[ Rigging · Rare ]',
-    flavor:'Nine thousand triangles and one very big mood. She dances.', tris:'9.0k',  mats:11, anim:true,  h:1.05, rotY:0,
+  { id:'chibi',   file:'assets/models/chibi.glb',   kanji:'✦', ink:'#2f7d80', stars:3, cls:'[ Rigging · Rare ]',
+    anim:true,  h:1.05, rotY:0,
     poster:null },
-  { id:'jasmine', file:'assets/models/jasmine.glb', title:'Jasmine', kanji:'茉', ink:'#557a46', stars:4, cls:'[ Modeling · Verdant ]',
-    flavor:'A sprout-spirit that refuses to stay planted.', tris:'27.0k', mats:8,  anim:false, h:1.25, rotY:3.7,
+  { id:'jasmine', file:'assets/models/jasmine.glb', kanji:'✦', ink:'#557a46', stars:4, cls:'[ Modeling · Verdant ]',
+    anim:false, h:1.25, rotY:3.7,
     poster:'assets/models/posters/jasmine.webp' },
-  { id:'dragon',  file:'assets/models/dragon.glb',  title:'Dragon',  kanji:'龍', ink:'#8a5a28', stars:6, cls:'[ Modeling · Divine ]',
-    flavor:'The finale. Scales, breath, and a spine that remembers the wind.', tris:'75.4k', mats:1, anim:true, h:1.45, rotY:-0.35,
+  { id:'dragon',  file:'assets/models/dragon.glb',  kanji:'✦', ink:'#8a5a28', stars:6, cls:'[ Modeling · Divine ]',
+    anim:true, h:1.45, rotY:-0.35, twoSided:true,
     poster:null },
 ];
 const PLATES = [
-  { id:'kobito',  title:'Kobito',  kanji:'小', ink:'#b1402f', img:'assets/models/posters/kobito.webp',
-    cap:'A traveler no taller than a thumb, exhaling a whole spring.', foot:'Low-poly scene' },
-  { id:'jelle',   title:'Jelle',   kanji:'海', ink:'#7d6bb0', img:'assets/models/posters/jelle.webp',
-    cap:'Jellyfish girl — platform boots, ghost hairpin, zero regrets.', foot:'Character figure' },
-  { id:'yami',    title:'Yami',    kanji:'闇', ink:'#8a2f55', img:'assets/models/posters/yami.webp',
-    cap:'A bust study in suit and silence.', foot:'Sculpt study' },
-  { id:'skywave', title:'Skywave', kanji:'走', ink:'#4a5568', img:'assets/models/posters/skywave.webp',
-    cap:'Suzuki Skywave, rebuilt panel by panel.', foot:'Hard-surface' },
+  { id:'kobito',  kanji:'✦', ink:'#b1402f', img:'assets/models/posters/kobito.webp',
+    foot:'Low-poly scene' },
+  { id:'jelle',   kanji:'✦', ink:'#7d6bb0', img:'assets/models/posters/jelle.webp',
+    foot:'Character figure' },
+  { id:'yami',    kanji:'✦', ink:'#8a2f55', img:'assets/models/posters/yami.webp',
+    foot:'Sculpt study' },
+  { id:'skywave', kanji:'✦', ink:'#4a5568', img:'assets/models/posters/skywave.webp',
+    foot:'Hard-surface' },
 ];
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -382,8 +368,8 @@ $('#hamb').addEventListener('click', () => {
 });
 
 /* ============================== THREE CORE ============================== */
-let renderer, scene, camera, pmrem, clock;
-let cardGroup, cardMat, modelHolder, shadowMesh, motes = null;
+let renderer, scene, camera, clock;
+let modelHolder, floorMesh, shadowMesh, motes = null;
 let mixer = null, animAction = null, animPlaying = false;
 let running = true, webglOK = true;
 
@@ -394,52 +380,58 @@ const loader = new GLTFLoader();
 const orbit = {
   t: 0, p: 1.22, r: 3.55,
   tT: 0, pT: 1.22, rT: 3.55,
-  target: new THREE.Vector3(0, .72, 0),
+  target: new THREE.Vector3(0, .58, 0),   /* low enough that the feet, shadow and floor pool clear the card fan */
   dragging: false, lastX: 0, lastY: 0,
 };
 let turntable = !RM && !IS_MOBILE, idleAt = now(), matMode = 'final';
 let currentIdx = -1, summoning = false;
+
+/* ---------- product-studio look ----------
+   A dark seamless sweep: a screen-space backdrop with a faint lift behind the figure, a lit pool on the floor that fades
+   into the dark, a painted contact shadow, a generated soft-box studio as the reflection environment, key / rim / fill
+   lights and a neutral tone map. Same values as the --studio CSS variables. */
+const STUDIO = {
+  backdrop: { edge:'#040a14', lift:'#0e1420', centreAt:[.5, .42] },
+  pool: [[0,'rgba(108,114,128,1)'], [.28,'rgba(74,80,94,.9)'], [.6,'rgba(26,32,46,.5)'], [1,'rgba(4,10,20,0)']],
+  shadow: [[0,'rgba(0,2,6,.62)'], [.45,'rgba(0,2,6,.32)'], [.85,'rgba(0,2,6,0)'], [1,'rgba(0,2,6,0)']],
+  exposure: 1.0, environmentIntensity: 1.25,
+  lights: { key:{ rgb:[1.0,.95,.88], i:1.6, pos:[-3,5,3] }, rim:{ rgb:[.62,.76,1.0], i:1.1, pos:[4,2.6,-4] },
+    fill:{ rgb:[.86,.90,1.0], i:.35, pos:[-4,1,-1] }, hemi:{ sky:[.62,.70,.85], ground:[.10,.10,.11], i:.35 } },
+};
+const lin = (r, g, b) => new THREE.Color().setRGB(r, g, b);
 
 function initThree(host){
   try {
     renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
   } catch(e){ webglOK = false; return false; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, IS_MOBILE ? 1.75 : 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = STUDIO.exposure;
   host.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
-  scene.background = new THREE.Color('#e7dcbf');
-  scene.fog = new THREE.Fog('#e7dcbf', 9, 17);
+  scene.background = backdropTexture();
 
   camera = new THREE.PerspectiveCamera(35, 1, .1, 60);
 
-  pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-  scene.environmentIntensity = .55;
+  scene.environment = studioEnv(renderer).texture;
+  scene.environmentIntensity = STUDIO.environmentIntensity;
 
-  const hemi = new THREE.HemisphereLight(0xfff6e0, 0x9a8a64, .55); scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xffedd0, 1.35); key.position.set(2.6, 4.2, 2.6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xd9ccf2, .5); rim.position.set(-3, 3.2, -3.4); scene.add(rim);
+  const L = STUDIO.lights;
+  for (const k of ['key','rim','fill']){
+    const d = new THREE.DirectionalLight(lin(...L[k].rgb), L[k].i); d.position.set(...L[k].pos); scene.add(d);
+  }
+  scene.add(new THREE.HemisphereLight(lin(...L.hemi.sky), lin(...L.hemi.ground), L.hemi.i));
 
-  /* the card pedestal */
-  cardGroup = new THREE.Group(); scene.add(cardGroup);
-  const geo = new THREE.BoxGeometry(2.0, .022, 2.79);
-  cardMat = new THREE.MeshStandardMaterial({ roughness:.94, metalness:0 });
-  const edge = new THREE.MeshStandardMaterial({ color:'#160f06', roughness:.9 });
-  const back = new THREE.MeshStandardMaterial({ map: cardBackTexture(), roughness:.92 });
-  const card = new THREE.Mesh(geo, [edge, edge, cardMat, back, edge, edge]); // +y is face
-  card.position.y = -.011;
-  cardGroup.add(card);
-
-  /* contact shadow */
-  shadowMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.7, 1.7),
-    new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent:true, depthWrite:false })
-  );
-  shadowMesh.rotation.x = -Math.PI/2; shadowMesh.position.y = .012;
-  cardGroup.add(shadowMesh);
+  /* floor: a lit pool that fades into the backdrop, then the contact shadow under the footprint */
+  floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: radialTexture(STUDIO.pool, true), transparent:true, depthWrite:false, toneMapped:false }));
+  floorMesh.rotation.x = -Math.PI/2; floorMesh.position.y = -.002; floorMesh.scale.set(5.0, 5.0, 1); floorMesh.renderOrder = -2;
+  shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: radialTexture(STUDIO.shadow, false), transparent:true, depthWrite:false, opacity:0 }));
+  shadowMesh.rotation.x = -Math.PI/2; shadowMesh.position.y = -.001; shadowMesh.renderOrder = -1;
+  scene.add(floorMesh, shadowMesh);
 
   modelHolder = new THREE.Group(); scene.add(modelHolder);
 
@@ -455,116 +447,65 @@ function hostResize(host){
 }
 
 /* ---------- procedural textures ---------- */
-function shadowTexture(){
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const x = c.getContext('2d');
-  const g = x.createRadialGradient(128,128,10,128,128,120);
-  g.addColorStop(0,'rgba(22,15,6,.34)'); g.addColorStop(.62,'rgba(22,15,6,.13)'); g.addColorStop(1,'rgba(22,15,6,0)');
-  x.fillStyle = g; x.fillRect(0,0,256,256);
-  const t = new THREE.CanvasTexture(c); return t;
-}
-
-function cardBackTexture(){
-  const c = document.createElement('canvas'); c.width = 512; c.height = 714;
-  const x = c.getContext('2d');
-  x.fillStyle = '#1c1430'; x.fillRect(0,0,512,714);
-  x.strokeStyle = 'rgba(231,220,191,.14)'; x.lineWidth = 2;
-  for (let i = -714; i < 512; i += 18){ x.beginPath(); x.moveTo(i,0); x.lineTo(i+714,714); x.stroke(); }
-  x.strokeStyle = '#e7dcbf'; x.lineWidth = 5; x.strokeRect(18,18,476,678);
-  x.lineWidth = 2; x.strokeRect(34,34,444,646);
-  x.beginPath(); x.arc(256,357,96,0,7); x.fillStyle='#e7dcbf'; x.fill();
-  x.beginPath(); x.arc(256,357,88,0,7); x.fillStyle='#5b4b8a'; x.fill();
-  x.fillStyle = '#f4ecd6'; x.font = '700 92px Cinzel, serif'; x.textAlign='center'; x.textBaseline='middle';
-  x.fillText('神', 256, 364);
-  x.font = '700 26px "Courier Prime", monospace'; x.fillStyle = '#e7dcbf';
-  x.fillText('✦ NAHNEW ✦', 256, 660);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-
-function drawStar(x, cx, cy, r, ink){
-  x.save(); x.translate(cx,cy);
-  const g = x.createRadialGradient(-r*.3,-r*.4,r*.1, 0,0,r);
-  g.addColorStop(0,'rgba(255,255,255,.65)'); g.addColorStop(.45,'#c24a37'); g.addColorStop(1,'#7d2418');
-  x.beginPath(); x.arc(0,0,r,0,7); x.fillStyle=g; x.fill();
-  x.lineWidth = 2; x.strokeStyle = '#160f06'; x.stroke();
-  x.fillStyle = '#f4cf2e'; x.font = `700 ${Math.round(r*1.15)}px serif`; x.textAlign='center'; x.textBaseline='middle';
-  x.fillText('★', 0, 2);
-  x.restore();
-}
-
-function cardFaceTexture(m){
-  const W = 1024, H = 1430;
+/* the backdrop: a screen-space sweep, lifted slightly behind the figure; +-1 level of noise keeps the dark gradient from banding */
+function backdropTexture(){
+  const W = 512, H = 512, b = STUDIO.backdrop;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
-  /* parchment + aging */
-  x.fillStyle = '#e9dec0'; x.fillRect(0,0,W,H);
-  const spots = [[.16,.14,.13],[.86,.84,.12],[.72,.1,.1],[.28,.9,.1]];
-  spots.forEach(([sx,sy,a]) => {
-    const g = x.createRadialGradient(sx*W, sy*H, 20, sx*W, sy*H, 300);
-    g.addColorStop(0, `rgba(108,76,28,${a})`); g.addColorStop(1, 'rgba(108,76,28,0)');
-    x.fillStyle = g; x.fillRect(0,0,W,H);
-  });
-  /* borders */
-  x.strokeStyle = '#160f06';
-  x.lineWidth = 6; x.strokeRect(26,26,W-52,H-52);
-  x.lineWidth = 2.5; x.strokeRect(46,46,W-92,H-92);
-  /* corner + */
-  x.fillStyle = 'rgba(42,32,20,.5)'; x.font = '400 26px "Courier Prime", monospace';
-  x.textAlign='left'; x.fillText('+', 10, 30); x.textAlign='right'; x.fillText('+', W-10, H-14);
-  /* title banner */
-  const bx=70, by=68, bw=W-140, bh=112;
-  x.fillStyle = 'rgba(42,32,20,.28)'; x.fillRect(bx+7, by+7, bw, bh);
-  x.fillStyle = '#e5d8b4'; x.fillRect(bx, by, bw, bh);
-  x.lineWidth = 4; x.strokeStyle = '#160f06'; x.strokeRect(bx, by, bw, bh);
-  x.fillStyle = '#160f06'; x.font = '700 62px Cinzel, serif'; x.textAlign='left'; x.textBaseline='middle';
-  x.fillText(m.title, bx+30, by+bh/2+6);
-  /* seal */
-  const scx = bx+bw-62, scy = by+bh/2;
-  const sg = x.createRadialGradient(scx-14, scy-16, 4, scx, scy, 46);
-  sg.addColorStop(0,'rgba(255,255,255,.6)'); sg.addColorStop(.5, m.ink); sg.addColorStop(1,'rgba(0,0,0,.6)');
-  x.beginPath(); x.arc(scx,scy,44,0,7); x.fillStyle=sg; x.fill();
-  x.lineWidth=5; x.strokeStyle='#fff'; x.stroke();
-  x.lineWidth=2.5; x.strokeStyle='#160f06'; x.beginPath(); x.arc(scx,scy,47,0,7); x.stroke();
-  x.fillStyle='#fff'; x.font='700 46px serif'; x.textAlign='center';
-  x.shadowColor='rgba(0,0,0,.5)'; x.shadowOffsetY=2; x.fillText(m.kanji, scx, scy+4); x.shadowColor='transparent'; x.shadowOffsetY=0;
-  /* stars */
-  for (let i=0;i<m.stars;i++) drawStar(x, W-92 - i*54, 232, 21, m.ink);
-  /* art window (the figure stands "in" it) */
-  const wx=70, wy=272, ww=W-140, wh=810;
-  const wg = x.createRadialGradient(W/2, wy+wh*.42, 60, W/2, wy+wh*.42, 560);
-  wg.addColorStop(0,'#f0e7cd'); wg.addColorStop(1,'#e0d2ab');
-  x.fillStyle = wg; x.fillRect(wx,wy,ww,wh);
-  x.lineWidth=2.5; x.strokeStyle='#160f06'; x.strokeRect(wx,wy,ww,wh);
-  /* faint sun + horizon inside window */
-  x.strokeStyle='rgba(22,15,6,.22)'; x.lineWidth=1.5;
-  x.beginPath(); x.arc(W/2, wy+wh*.46, 210, 0, 7); x.stroke();
-  x.beginPath(); x.moveTo(wx+26, wy+wh*.78); x.lineTo(wx+ww-26, wy+wh*.78); x.stroke();
-  x.fillStyle='rgba(22,15,6,.32)'; x.font='400 24px "Courier Prime", monospace'; x.textAlign='center';
-  x.fillText('· 立体 ·', W/2, wy+wh-30);
-  /* class line */
-  x.textAlign='center'; x.fillStyle = m.ink; x.font='400 30px "Courier Prime", monospace';
-  const dash = (yy) => { x.setLineDash([10,8]); x.strokeStyle='#160f06'; x.lineWidth=2; x.beginPath(); x.moveTo(70,yy); x.lineTo(W-70,yy); x.stroke(); x.setLineDash([]); };
-  dash(1120); x.fillText(m.cls.toUpperCase(), W/2, 1162); dash(1192);
-  /* flavor */
-  x.fillStyle = '#4a3d28'; x.font = 'italic 400 33px Spectral, serif'; x.textAlign='center';
-  wrapText(x, m.flavor, W/2, 1248, W-190, 42);
-  /* footline */
-  x.font='400 23px "Courier Prime", monospace'; x.fillStyle='#7a6a4c';
-  x.textAlign='left'; x.fillText(`TRIS ${m.tris}`, 76, 1382);
-  x.textAlign='right'; x.fillText('NAHNEW · 立体', W-76, 1382);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
+  x.fillStyle = b.edge; x.fillRect(0,0,W,H);
+  const g = x.createRadialGradient(W*b.centreAt[0], H*b.centreAt[1], 0, W*b.centreAt[0], H*b.centreAt[1], W*.62);
+  g.addColorStop(0, b.lift); g.addColorStop(1, b.edge);
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+  const img = x.getImageData(0,0,W,H), d = img.data;
+  for (let i = 0; i < d.length; i += 4){ const n = (Math.random() * 3 | 0) - 1; d[i] += n; d[i+1] += n; d[i+2] += n; }
+  x.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-function wrapText(x, text, cx, y, maxW, lh){
-  const words = text.split(' '); let line = '';
-  for (const w of words){
-    const test = line ? line + ' ' + w : w;
-    if (x.measureText(test).width > maxW && line){ x.fillText(line, cx, y); line = w; y += lh; }
-    else line = test;
-  }
-  if (line) x.fillText(line, cx, y);
+function radialTexture(stops, srgb){
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d'), g = x.createRadialGradient(128,128,0,128,128,128);
+  for (const [o, col] of stops) g.addColorStop(o, col);
+  x.fillStyle = g; x.fillRect(0,0,256,256);
+  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+/* the studio the figures reflect (built once into a PMREM): a dim room, a striped overhead soft box, warm key and cool rim
+   strips, wall washes, black flags and a lit floor */
+function studioEnv(renderer){
+  const env = new THREE.Scene();
+  const DIR_VS = 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  const BOX_VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  const add = (geo, vs, fs, uniforms, place) => {
+    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ vertexShader:vs, fragmentShader:fs, uniforms, side:THREE.DoubleSide }));
+    place(m); env.add(m); return m;
+  };
+  add(new THREE.SphereGeometry(30, 32, 16), DIR_VS, `varying vec3 vD; void main(){ float y = normalize(vD).y;
+      vec3 c = mix(vec3(0.020, 0.022, 0.026), vec3(0.17, 0.18, 0.20), smoothstep(-0.35, 0.05, y));
+      c = mix(c, vec3(0.05, 0.055, 0.065), smoothstep(0.15, 0.75, y)); gl_FragColor = vec4(c, 1.0); }`, {}, (m) => { m.material.side = THREE.BackSide; });
+  const BOX_FS = `uniform vec3 uC; uniform float uI, uF, uStrips; varying vec2 vUv; void main(){
+      vec2 e = smoothstep(vec2(0.0), vec2(uF), vUv) * smoothstep(vec2(0.0), vec2(uF), 1.0 - vUv);
+      float k = e.x * e.y;
+      float s = uStrips > 0.0 ? 0.30 + 0.70 * smoothstep(0.30, 0.95, 0.5 + 0.5 * cos(6.2832 * uStrips * (vUv.x - 0.5))) : 1.0;
+      gl_FragColor = vec4(uC * uI * s * k * (0.55 + 0.45 * k), 1.0); }`;
+  const box = (w, h, col, I, feather, pos, look = [0,0,0], strips = 0) => add(new THREE.PlaneGeometry(w, h), BOX_VS, BOX_FS,
+    { uC:{ value:col }, uI:{ value:I }, uF:{ value:feather }, uStrips:{ value:strips } }, (m) => { m.position.set(...pos); m.lookAt(...look); });
+  box(9, 6, lin(1.0, .985, .96), 2.6, .5, [.4, 6.2, .6], [0,0,0], 3);   // overhead soft box
+  box(2.4, 7, lin(1.0, .94, .86), 11.0, .4, [7.0, 1.8, 4.2]);           // warm key strip
+  box(1.6, 7, lin(.78, .86, 1.0), 9.0, .4, [-7.2, 1.4, -3.4]);          // cool rim strip
+  box(2.2, 6.5, lin(.86, .90, 1.0), 6.0, .4, [-5.5, 1.2, 6.0]);         // cool front-left strip
+  box(10, 4.5, lin(.95, .97, 1.0), 1.6, .5, [0, 2.2, -9]);              // back wall wash
+  box(9, 3.6, lin(1.0, .97, .94), 3.2, .5, [.5, .2, 9]);                // front fill
+  box(12, 5, lin(.95, .97, 1.0), 1.5, .5, [9, 2.2, 9]);                 // broad side wall
+  box(12, 5, lin(.95, .97, 1.0), 1.3, .5, [-10, 2.2, 7]);
+  box(1.0, 7, lin(0, 0, 0), 0, .01, [5.2, 1.8, 6.6]);                   // black flags
+  box(1.0, 7, lin(0, 0, 0), 0, .01, [-5.0, 1.4, -6.0]);
+  add(new THREE.CircleGeometry(14, 48), BOX_VS, `varying vec2 vUv; void main(){ float r = length(vUv - 0.5) * 2.0;
+      gl_FragColor = vec4(mix(vec3(0.34, 0.345, 0.355), vec3(0.01, 0.011, 0.014), smoothstep(0.0, 0.75, r)), 1.0); }`, {},
+    (m) => { m.rotation.x = -Math.PI/2; m.position.y = -1.3; });
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const rt = pmrem.fromScene(env, 0, .1, 100);
+  pmrem.dispose();
+  env.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  return rt;
 }
 
 /* ---------- ink motes (summon particles) ---------- */
@@ -588,7 +529,7 @@ function moteTexture(){
   if (_moteTex) return _moteTex;
   const c = document.createElement('canvas'); c.width=c.height=64;
   const x = c.getContext('2d');
-  x.translate(32,32); x.fillStyle='#5b4b8a';
+  x.translate(32,32); x.fillStyle='#b9b0d8';
   x.beginPath();
   for (let i=0;i<8;i++){ const a=i*Math.PI/4, r=(i%2? 6:26); x.lineTo(Math.cos(a)*r, Math.sin(a)*r); }
   x.closePath(); x.fill();
@@ -618,8 +559,15 @@ function loadModel(idx, onProgress){
     loader.load(m.file, (gltf) => {
       const group = new THREE.Group();
       const root = gltf.scene;
-      root.traverse(o => { if (o.isSkinnedMesh) o.frustumCulled = false; });
-      /* normalize: feet on card, height = m.h */
+      root.traverse(o => {
+        if (o.isSkinnedMesh) o.frustumCulled = false;
+        /* single-sided export (open shells): draw both faces */
+        if (m.twoSided && o.isMesh){
+          o.userData.twoSided = true;
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach(mm => { mm.side = THREE.DoubleSide; });
+        }
+      });
+      /* normalize: feet on the floor, height = m.h */
       const box = new THREE.Box3().setFromObject(root);
       const size = box.getSize(new THREE.Vector3());
       const s = m.h / (size.y || 1);
@@ -669,10 +617,10 @@ function applyMatMode(){
     if (!o.userData._orig) o.userData._orig = o.material;
     if (matMode === 'final'){ o.material = o.userData._orig; }
     else if (matMode === 'clay'){
-      if (!o.userData._clay) o.userData._clay = new THREE.MeshStandardMaterial({ color:0xd8ccae, roughness:.85, metalness:0 });
+      if (!o.userData._clay) o.userData._clay = new THREE.MeshStandardMaterial({ color:0xd8ccae, roughness:.85, metalness:0, side: o.userData.twoSided ? THREE.DoubleSide : THREE.FrontSide });
       o.material = o.userData._clay;
     } else {
-      if (!o.userData._wire) o.userData._wire = new THREE.MeshBasicMaterial({ color:0x2a2418, wireframe:true });
+      if (!o.userData._wire) o.userData._wire = new THREE.MeshBasicMaterial({ color:0xb9b0d8, wireframe:true, transparent:true, opacity:.55, depthWrite:false });
       o.material = o.userData._wire;
     }
   });
@@ -680,12 +628,6 @@ function applyMatMode(){
 }
 
 /* ---------- summon choreography ---------- */
-function setCardFace(idx){
-  const old = cardMat.map;
-  cardMat.map = cardFaceTexture(MODELS[idx]);
-  cardMat.needsUpdate = true;
-  if (old) old.dispose();
-}
 function placeModel(entry, idx){
   while (modelHolder.children.length) modelHolder.remove(modelHolder.children[0]);
   modelHolder.add(entry.group);
@@ -695,7 +637,8 @@ function placeModel(entry, idx){
   animPlaying = !!mixer && !RM;
   const ab = $('#rb-anim');
   if (ab){ ab.hidden = !mixer; ab.textContent = animPlaying ? '⏸' : '▶'; ab.classList.toggle('on', animPlaying); }
-  shadowMesh.scale.setScalar(clamp((entry.footprint || 1) * 1.15, .7, 1.6));
+  shadowMesh.scale.setScalar(clamp((entry.footprint || 1) * 1.8, 1.1, 2.6));
+  shadowMesh.material.opacity = 1;
   applyMatMode();
 }
 function summon(idx, instant){
@@ -706,7 +649,6 @@ function summon(idx, instant){
   fanSync(); plaqueOut();
 
   const doRise = (entry) => {
-    setCardFace(idx);
     placeModel(entry, idx);
     plaqueFill(idx);
     const g = entry.group;
@@ -716,7 +658,7 @@ function summon(idx, instant){
       return;
     }
     burstMotes();
-    g.scale.set(.001,.001,.001); g.position.y = -.05;
+    g.scale.set(.001,.001,.001); g.position.y = -.05; shadowMesh.material.opacity = 0;
     tween(640, (e) => {
       const ov = 1 + Math.sin(e * Math.PI) * .06;
       g.scale.set(e*ov, e, e*ov);
@@ -727,22 +669,18 @@ function summon(idx, instant){
   };
 
   const spinAndLoad = () => {
-    /* card spins flat while the next figure is prepared */
     const p = loadModel(idx, fanProgress(idx));
     const needsFetch = !cache.has(MODELS[idx].id);
     if (needsFetch) lbl.classList.add('show');
-    if (!RM){
-      tween(560, (e) => { cardGroup.rotation.y = e * Math.PI * 2; }, () => { cardGroup.rotation.y = 0; });
-    }
     p.then(doRise).catch(() => {
       summoning = false; lbl.classList.remove('show');
-      const t = $('#pq-flavor'); if (t) t.textContent = 'The summons failed — check your connection and try again.';
+      const t = $('#pq-cls'); if (t) t.textContent = '[ failed to load ]';
       plaqueIn();
     });
   };
 
   if (fromIdx < 0 || RM){ spinAndLoad(); return; }
-  /* sink the current figure into the card */
+  /* sink the current figure into the floor */
   const g = modelHolder.children[0];
   if (!g){ spinAndLoad(); return; }
   tween(400, (e) => {
@@ -756,14 +694,9 @@ function summon(idx, instant){
 /* ---------- plaque ---------- */
 function plaqueFill(idx){
   const m = MODELS[idx];
-  $('#pq-title').textContent = m.title;
   const seal = $('#pq-seal'); seal.textContent = m.kanji; seal.style.background = sealGrad(m.ink);
   $('#pq-stars').textContent = starsStr(m.stars);
   const cls = $('#pq-cls'); cls.textContent = m.cls; cls.style.color = m.ink;
-  $('#pq-flavor').textContent = m.flavor;
-  $('#pq-tris').textContent = m.tris;
-  $('#pq-mats').textContent = m.mats;
-  $('#pq-anim').textContent = m.anim ? 'Yes' : '—';
 }
 function plaqueOut(){ const p = $('#plaque'); if (p) p.classList.add('out'); }
 function plaqueIn(){ const p = $('#plaque'); if (p) p.classList.remove('out'); }
@@ -773,7 +706,8 @@ function buildFan(){
   const fan = $('#fan');
   MODELS.forEach((m, i) => {
     const b = document.createElement('button');
-    b.className = 'fancard'; b.setAttribute('role','tab'); b.title = `Summon ${m.title}`;
+    b.className = 'fancard'; b.setAttribute('role','tab');
+    b.title = `${String(i+1).padStart(2,'0')} / ${String(MODELS.length).padStart(2,'0')}`;
     const rot = (i - (MODELS.length-1)/2) * 7;
     const ty = Math.pow(Math.abs(i - (MODELS.length-1)/2), 1.5) * 7;
     b.style.setProperty('--rot', rot.toFixed(1) + 'deg');
@@ -781,7 +715,6 @@ function buildFan(){
     b.innerHTML = `
       ${m.anim ? '<span class="fanim">ANIM</span>' : ''}
       <span class="fin">
-        <span class="ft">${m.title}</span>
         <span class="fseal" style="background:${sealGrad(m.ink)}">${m.kanji}
           <svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24"></circle></svg>
         </span>
@@ -810,10 +743,8 @@ function buildPrints(){
     d.className = 'plate'; d.style.setProperty('--rot', rots[i % rots.length] + 'deg'); d.dataset.rot = rots[i % rots.length];
     d.innerHTML = `
       <div class="pin">
-        <div class="phd"><span class="t">${p.title}</span><span class="seal" style="background:${sealGrad(p.ink)}">${p.kanji}</span></div>
-        <div class="win"><img loading="lazy" src="${p.img}" alt="${p.title} — ${p.cap}"></div>
-        <p class="cap">${p.cap}</p>
-        <div class="foot"><span>${p.foot}</span><span style="color:${p.ink};">立体</span></div>
+        <div class="phd"><span class="k">${p.foot}</span><span class="seal" style="background:${sealGrad(p.ink)}">${p.kanji}</span></div>
+        <div class="win"><img loading="lazy" src="${p.img}" alt=""></div>
       </div>`;
     grid.appendChild(d);
     /* index-style tilt */
@@ -914,7 +845,6 @@ async function bootDesktop(){
 
   buildFan();
   frame();
-  setCardFace(0);
   requestAnimationFrame(() => $('#bootveil').classList.add('gone'));
   summon(0, false);
 
@@ -951,9 +881,7 @@ function buildFeed(){
   const intro = document.createElement('div');
   intro.className = 'slide intro';
   intro.innerHTML = `
-    <div class="eyebrow">✦ Dimensional Craft</div>
     <h1>The Figure<br>Hall</h1>
-    <p>Nine works of dimensional craft. Swipe up — each card holds a living figure.</p>
     <div class="down">↓</div>`;
   feed.appendChild(intro);
 
@@ -965,17 +893,14 @@ function buildFeed(){
       <div class="mcard">
         <span class="mcount">${String(n).padStart(2,'0')} / ${String(total).padStart(2,'0')}</span>
         <div class="mcin">
-          <div class="mhd"><span class="t">${m.title}</span><span class="seal" style="background:${sealGrad(m.ink)}">${m.kanji}</span></div>
-          <div class="mstars">${starsStr(m.stars)}</div>
+          <div class="mhd"><span class="mstars">${starsStr(m.stars)}</span><span class="seal" style="background:${sealGrad(m.ink)}">${m.kanji}</span></div>
           <div class="mview" data-view>
-            ${m.poster ? `<img class="poster" src="${m.poster}" alt="${m.title}">` : ''}
+            ${m.poster ? `<img class="poster" src="${m.poster}" alt="">` : ''}
             <span class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24"></circle></svg></span>
             ${i === 0 ? '<span class="draghint" data-hint>drag to spin · pinch to zoom</span>' : ''}
             <button class="expand" data-expand aria-label="Expand — hold like a figurine">⛶</button>
           </div>
           <div class="mcls" style="color:${m.ink};">${m.cls}${m.anim ? ' · ANIMATED' : ''}</div>
-          <p class="mflavor">${m.flavor}</p>
-          <div class="mfoot"><span>TRIS ${m.tris} · MATS ${m.mats}</span><span style="color:${m.ink};">NAHNEW · 立体</span></div>
         </div>
       </div>`;
     feed.appendChild(s);
@@ -989,11 +914,8 @@ function buildFeed(){
       <div class="mcard">
         <span class="mcount">${String(n).padStart(2,'0')} / ${String(total).padStart(2,'0')}</span>
         <div class="mcin">
-          <div class="mhd"><span class="t">${p.title}</span><span class="seal" style="background:${sealGrad(p.ink)}">${p.kanji}</span></div>
-          <div class="mview"><img class="poster" src="${p.img}" alt="${p.title} — ${p.cap}" loading="lazy"></div>
-          <div class="mcls" style="color:${p.ink};">[ Print · ${p.foot} ]</div>
-          <p class="mflavor">${p.cap}</p>
-          <div class="mfoot"><span>RENDER</span><span style="color:${p.ink};">NAHNEW · 立体</span></div>
+          <div class="mhd"><span class="k" style="color:${p.ink};">[ Print · ${p.foot} ]</span><span class="seal" style="background:${sealGrad(p.ink)}">${p.kanji}</span></div>
+          <div class="mview"><img class="poster" src="${p.img}" alt="" loading="lazy"></div>
         </div>
       </div>`;
     feed.appendChild(s);
@@ -1029,8 +951,8 @@ function activateSlide(idx){
   const m = MODELS[idx];
   const ring = view.querySelector('.ring circle');
   const poster = view.querySelector('.poster');
-  setCardFace(idx);
   while (modelHolder.children.length) modelHolder.remove(modelHolder.children[0]);
+  shadowMesh.material.opacity = 0;
   mixer = null;
   loadModel(idx, (f) => { if (ring) ring.style.strokeDashoffset = String(151*(1-f)); })
     .then((entry) => {
@@ -1128,7 +1050,6 @@ function requestGyro(){
 function enterInhand(){
   if (mobileActive < 0) return;
   const ov = $('#inhand'); ov.classList.add('open');
-  $('#ihname').textContent = MODELS[mobileActive].title + ' · in hand';
   inhand.fromView = renderer.domElement.parentElement;
   $('#ihhost').appendChild(renderer.domElement);
   hostResize($('#ihhost'));

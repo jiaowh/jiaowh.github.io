@@ -53,7 +53,7 @@
   .rv.d1{transition-delay:.08s;} .rv.d2{transition-delay:.16s;} .rv.d3{transition-delay:.24s;}
 
   /* ---------- hero ---------- */
-  #hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:84px 40px 96px;overflow:hidden;text-align:center;}
+  #hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:84px 40px 88px;overflow:hidden;text-align:center;}
   #mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:blur(34px);opacity:.85;}
   #hero .freckles{position:absolute;inset:0;pointer-events:none;opacity:.5;background:
     radial-gradient(circle 3px at 12% 24%, rgba(192,90,38,.5) 98%, transparent),
@@ -64,26 +64,16 @@
     radial-gradient(circle 2px at 74% 79%, rgba(177,64,47,.3) 98%, transparent),
     radial-gradient(circle 3px at 22% 78%, rgba(176,141,62,.45) 98%, transparent),
     radial-gradient(circle 2px at 26% 74%, rgba(176,141,62,.3) 98%, transparent);}
-  #ghostkanji{position:absolute;right:2vw;top:50%;transform:translateY(-50%);z-index:1;font-family:'Cinzel',serif;font-weight:700;font-size:clamp(160px,30vh,300px);line-height:1;color:rgba(22,15,6,.05);pointer-events:none;writing-mode:vertical-rl;letter-spacing:.1em;}
-  .hero-eyebrow{position:relative;z-index:3;display:flex;align-items:center;gap:10px;font:400 12px/1 'Courier Prime',monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--ora);}
   #hero h1{position:relative;z-index:3;margin:0;font-family:'Cinzel',serif;font-weight:700;font-size:clamp(46px,8.4vw,104px);line-height:1.02;letter-spacing:-.005em;color:#b6ad9c;text-shadow:0 0 0 rgba(177,64,47,0),0 0 0 rgba(47,125,128,0);transition:color 2.2s cubic-bezier(.4,0,.2,1) .5s,text-shadow 2.2s cubic-bezier(.4,0,.2,1) .5s;}
   body.painted #hero h1{color:var(--ink);text-shadow:2px 0 rgba(192,90,38,.18),-2px 0 rgba(47,125,128,.16);}
-  #scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;font:400 10px/1 'Courier Prime',monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px;white-space:nowrap;}
-  @keyframes hintbob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
-  #scrollhint .v{animation:hintbob 1.8s ease-in-out infinite;color:var(--ora);}
 
   /* ---------- act scaffolding ---------- */
-  .act{position:relative;padding:110px 40px 120px;}
-  .actwrap{max-width:1180px;margin:0 auto;position:relative;}
-  .step{display:flex;align-items:center;gap:14px;font:700 11px/1 'Courier Prime',monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--ora);}
-  .step .kseal{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:'Spectral',serif;font-size:16px;font-weight:700;color:#fff;background:radial-gradient(circle at 34% 26%, #e08a4e, var(--ora) 52%, #5e2708);border:2px solid #f4ecd6;box-shadow:0 0 0 1.5px #000;text-shadow:0 1px 1px rgba(0,0,0,.6);}
-  .step .rule{flex:1;height:1px;background:currentColor;opacity:.35;}
-  .act h2{margin:20px 0 0;font-family:'Cinzel',serif;font-weight:700;font-size:clamp(32px,4.4vw,58px);line-height:1.05;letter-spacing:-.005em;text-shadow:1.5px 0 rgba(192,90,38,.16),-1.5px 0 rgba(47,125,128,.14);}
-  .act .lead{margin:18px 0 0;max-width:62ch;font-size:16.5px;font-weight:300;font-style:italic;line-height:1.65;color:var(--body);}
-  .act .lead b{font-style:normal;font-weight:500;color:var(--ora);}
+  .act{position:relative;padding:96px 40px 110px;}
+  .actwrap{max-width:1240px;margin:0 auto;position:relative;}
+  .act h2{margin:0;text-align:center;font-family:'Cinzel',serif;font-weight:700;font-size:clamp(32px,4.4vw,58px);line-height:1.05;letter-spacing:-.005em;text-shadow:1.5px 0 rgba(192,90,38,.16),-1.5px 0 rgba(47,125,128,.14);}
 
   /* ---------- ACT I · the kit ---------- */
-  #kit .fitstage{margin-top:52px;}
+  #kit .fitstage{margin:48px auto 0;width:min(100%, calc((100vh - 80px) * 4 / 3));}
   .fitbox{position:relative;border:1.5px solid #000;border-radius:2px;background:#0e0c09;box-shadow:0 22px 44px -20px rgba(40,30,16,.6), 6px 6px 0 rgba(42,32,20,.22);overflow:hidden;aspect-ratio:4/3;touch-action:pan-y;}
   .fitbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
   #img-built{clip-path:inset(0 0 0 88%);}
@@ -91,20 +81,6 @@
   .fithandle::before{content:'';position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#f4ecd6;box-shadow:0 0 10px rgba(0,0,0,.6);}
   .fithandle .knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--parch2);border:1.5px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.4);display:grid;place-items:center;font:700 13px/1 'Courier Prime',monospace;color:var(--ink);letter-spacing:0;}
   #fitrange{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:7;touch-action:none;}
-  .fittag{position:absolute;z-index:5;font:700 10px/1 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;padding:7px 11px;border:1.5px solid #000;border-radius:2px;background:rgba(233,222,192,.92);color:var(--ink);box-shadow:2px 2px 0 rgba(0,0,0,.35);transition:opacity .4s;}
-  .fittag.tl{top:14px;left:14px;} .fittag.tr{top:14px;right:14px;}
-  .fittag .o{color:var(--ora);}
-  /* callouts */
-  .co{position:absolute;z-index:4;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .45s;}
-  .co .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:var(--ora);border:2px solid #f4ecd6;box-shadow:0 0 0 1.5px #000, 0 0 14px rgba(192,90,38,.8);}
-  @keyframes copulse{0%,100%{box-shadow:0 0 0 1.5px #000,0 0 0 0 rgba(192,90,38,.55);}60%{box-shadow:0 0 0 1.5px #000,0 0 0 12px rgba(192,90,38,0);}}
-  .co .pin{animation:copulse 2.6s ease-out infinite;}
-  .co .lbl{position:absolute;left:14px;top:-8px;transform:translateY(-100%);white-space:nowrap;font:400 9.5px/1.35 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:#f4ecd6;background:rgba(14,12,9,.82);border:1px solid rgba(244,236,214,.5);padding:5px 8px;border-radius:1px;}
-  .co .lbl b{display:block;font-size:10px;color:#e9b98a;}
-  .co.flip .lbl{left:auto;right:14px;}
-  .co.drop .lbl{top:auto;bottom:-8px;transform:translateY(100%);}
-  .fitfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px;font:400 10.5px/1.5 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);}
-  .fitfoot .o{color:var(--ora);}
 
   /* ---------- ACT II · booth (dark) ---------- */
   #booth{background:
@@ -113,48 +89,30 @@
     repeating-linear-gradient(90deg, rgba(255,255,255,.016) 0 1px, transparent 1px 42px),
     linear-gradient(var(--booth2), var(--booth) 30%, #16120c);
     color:#efe6d0;border-top:1.5px solid #000;border-bottom:1.5px solid #000;}
-  #booth .step{color:#e0965a;}
   #booth h2{color:#f4ecd6;text-shadow:2px 0 rgba(192,90,38,.28),-2px 0 rgba(47,125,128,.2);}
-  #booth .lead{color:#cdbfa2;}
-  #booth .lead b{color:#e0965a;}
-  .hazard{height:10px;margin-top:26px;background:repeating-linear-gradient(-45deg, #d8a03c 0 14px, #191510 14px 28px);border:1.5px solid #000;border-radius:1px;opacity:.85;}
+  .hazard{height:10px;margin-top:30px;background:repeating-linear-gradient(-45deg, #d8a03c 0 14px, #191510 14px 28px);border:1.5px solid #000;border-radius:1px;opacity:.85;}
 
-  /* surfacer docket */
-  .docket{display:flex;gap:26px;justify-content:center;margin-top:56px;flex-wrap:wrap;}
-  .pola{position:relative;flex:0 1 250px;background:#f0e9d6;border:1px solid #000;padding:9px 9px 12px;box-shadow:0 16px 30px -14px rgba(0,0,0,.8);transform:rotate(var(--r,-2deg));}
-  .pola:nth-child(2){--r:1.6deg;}
+  /* surfacer polaroids flank the live booth */
+  .boothstage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"p1 bc p2";gap:48px;align-items:center;margin-top:60px;}
+  .pola{position:relative;margin:0;width:100%;max-width:290px;background:#f0e9d6;border:1px solid #000;padding:10px 10px 30px;box-shadow:0 16px 30px -14px rgba(0,0,0,.8);transform:rotate(var(--r,-2deg));}
+  .pola.p1{grid-area:p1;justify-self:end;}
+  .pola.p2{grid-area:p2;justify-self:start;--r:1.8deg;--tr:5deg;}
   .pola::before{content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(var(--tr,-4deg));width:78px;height:22px;background:rgba(214,196,150,.85);border:1px solid rgba(0,0,0,.25);box-shadow:0 2px 4px rgba(0,0,0,.35);}
   .pola img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid #241d13;filter:saturate(.9);}
-  .pola figcaption{margin-top:9px;font:400 9.5px/1.5 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3c3122;display:flex;justify-content:space-between;gap:8px;}
 
-  /* spray lab */
-  .spraylab{display:grid;grid-template-columns:330px minmax(0,1fr);gap:56px;align-items:start;margin-top:70px;}
-  .labmeta{position:sticky;top:26px;}
-  .labmeta .mt{font:700 11px/1 'Courier Prime',monospace;letter-spacing:.24em;text-transform:uppercase;color:#e0965a;display:flex;align-items:center;gap:10px;}
-  .labmeta .mt .rule{flex:1;height:1px;background:rgba(224,150,90,.4);}
-  .labmeta h3{margin:14px 0 0;font-family:'Cinzel',serif;font-weight:700;font-size:30px;line-height:1.1;color:#f4ecd6;}
-  .labmeta .jp{margin-top:8px;font:400 12px/1 'Courier Prime',monospace;letter-spacing:.3em;color:#e0965a;}
-  .spec{margin-top:22px;border-top:1.5px solid rgba(244,236,214,.55);}
-  .spec .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(244,236,214,.28);font:400 10.5px/1.45 'Courier Prime',monospace;letter-spacing:.11em;text-transform:uppercase;}
-  .spec .k{color:#9f8f70;}
-  .spec .v{color:#efe6d0;text-align:right;}
-  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
-  .chip{display:flex;align-items:center;gap:8px;font:400 9.5px/1 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:#cdbfa2;border:1px solid rgba(244,236,214,.3);border-radius:2px;padding:6px 9px;background:rgba(0,0,0,.25);}
-  .chip i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 2px rgba(255,255,255,.35), 0 0 6px rgba(0,0,0,.4);background:var(--c);}
-  .labnote{margin:22px 0 0;font-style:italic;font-weight:300;font-size:15px;line-height:1.6;color:#cdbfa2;}
-  .labnote b{font-style:normal;font-weight:500;color:#e0965a;}
-  .labbtns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+  .boothcol{grid-area:bc;width:min(560px, calc((100vh - 150px) * 3 / 4));}
+  .labbtns{display:flex;align-items:center;gap:12px;margin-top:22px;}
   .lbtn{padding:13px 20px;border:1.5px solid rgba(244,236,214,.65);border-radius:2px;background:none;color:#f4ecd6;font:700 10.5px/1 'Courier Prime',monospace;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s;}
   .lbtn:hover{background:#f4ecd6;color:#16120c;}
   .lbtn.solid{background:var(--ora);border-color:#000;box-shadow:3px 3px 0 rgba(0,0,0,.5);color:#fff;}
   .lbtn.solid:hover{background:#d87038;color:#fff;}
   /* coverage meter */
-  .meter{margin-top:24px;}
-  .meter .mlbl{display:flex;justify-content:space-between;font:400 9.5px/1 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;color:#9f8f70;}
-  .meter .bar{margin-top:8px;height:10px;border:1.5px solid rgba(244,236,214,.55);border-radius:2px;background:rgba(0,0,0,.35);overflow:hidden;}
+  .meter{flex:1;display:flex;align-items:center;gap:10px;min-width:0;}
+  .meter #covpct{flex:none;width:4ch;text-align:right;font:400 10px/1 'Courier Prime',monospace;letter-spacing:.06em;color:#9f8f70;}
+  .meter .bar{flex:1;height:10px;border:1.5px solid rgba(244,236,214,.55);border-radius:2px;background:rgba(0,0,0,.35);overflow:hidden;}
   .meter .fill{height:100%;width:0%;background:linear-gradient(90deg, #6a6f5e, #8b8f6a 30%, var(--gold) 65%, var(--ora));transition:width .35s ease;}
 
-  .spraywrap{position:relative;max-width:520px;margin:0 auto;aspect-ratio:3/4;border:1.5px solid #000;border-radius:2px;overflow:hidden;background:#0c0a07;box-shadow:0 30px 60px -26px rgba(0,0,0,.9), 0 0 0 6px #241d13, 0 0 0 7.5px rgba(244,236,214,.25);cursor:none;touch-action:none;}
+  .spraywrap{position:relative;width:100%;aspect-ratio:3/4;border:1.5px solid #000;border-radius:2px;overflow:hidden;background:#0c0a07;box-shadow:0 30px 60px -26px rgba(0,0,0,.9), 0 0 0 6px #241d13, 0 0 0 7.5px rgba(244,236,214,.25);cursor:none;touch-action:none;}
   .spraywrap img.artpaint{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
   #primerCv,#mistCv{position:absolute;inset:0;width:100%;height:100%;display:block;}
   #primerCv{transition:opacity 1.4s ease;}
@@ -163,91 +121,55 @@
   .spraywrap:hover #nozzle{opacity:1;}
   #nozzle .ring{width:58px;height:58px;border-radius:50%;border:1.5px dashed rgba(244,236,214,.8);display:grid;place-items:center;transform:translate(-50%,-50%);}
   #nozzle .ring::after{content:'';width:5px;height:5px;border-radius:50%;background:#f4ecd6;box-shadow:0 0 8px #fff;}
-  .boothtag{position:absolute;z-index:8;font:700 9.5px/1 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;padding:7px 10px;background:rgba(12,10,7,.78);border:1px solid rgba(244,236,214,.45);color:#efe6d0;border-radius:1px;pointer-events:none;}
-  .boothtag.tl{top:12px;left:12px;} .boothtag.br{bottom:12px;right:12px;}
-  .boothtag .o{color:#e0965a;}
-  #coatstamp{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg) scale(1.7);opacity:0;pointer-events:none;font:700 17px/1.3 'Courier Prime',monospace;letter-spacing:.3em;text-transform:uppercase;color:#e9b98a;border:3px double #e9b98a;padding:14px 22px;border-radius:3px;background:rgba(12,10,7,.55);text-shadow:0 0 12px rgba(233,185,138,.6);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);text-align:center;}
-  .spraywrap.done #coatstamp{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1);}
-  #coatstamp small{display:block;font-weight:400;font-size:10px;letter-spacing:.2em;margin-top:6px;color:#cdbfa2;}
-  .plaquenote{margin:56px auto 0;max-width:640px;text-align:center;font-style:italic;font-weight:300;font-size:15.5px;line-height:1.65;color:#cdbfa2;}
-  .plaquenote .brass{display:inline-block;margin-top:14px;font:700 11px/1.5 'Courier Prime',monospace;letter-spacing:.22em;text-transform:uppercase;color:#1d1913;background:linear-gradient(160deg,#e6c26b,#b08d3e 55%,#8a6a24);padding:9px 16px;border:1px solid #000;border-radius:1px;box-shadow:0 2px 6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.5);}
 
   /* ---------- ACT III · face-up ---------- */
-  #faceup .fgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:64px;align-items:center;margin-top:56px;}
-  .loupe{position:relative;width:min(100%,520px);margin:0 auto;aspect-ratio:1;}
+  .loupe{position:relative;width:min(100%, 680px, calc(100vh - 90px));margin:48px auto 0;aspect-ratio:1;}
   .loupe .glass{position:absolute;inset:6.5%;border-radius:50%;overflow:hidden;border:1.5px solid #000;box-shadow:0 26px 50px -22px rgba(40,30,16,.75), 0 0 0 10px #241d13, 0 0 0 12px rgba(176,141,62,.85), 0 0 0 13.5px #000, inset 0 0 40px rgba(0,0,0,.35);background:#0e0c09;}
   .loupe video{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;}
   .loupe svg.dial{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
   .loupe .glass::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.22), transparent 42%);pointer-events:none;}
-  .lo-tag{position:absolute;font:400 9.5px/1.4 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(233,222,192,.94);border:1px solid #000;border-radius:1px;padding:6px 9px;box-shadow:2px 2px 0 rgba(42,32,20,.3);}
-  .lo-tag b{color:var(--ora);}
-  .lo-tag.a{top:4%;left:0;} .lo-tag.b{bottom:9%;right:0;}
-  .fmeta .fm-jp{font:400 12px/1 'Courier Prime',monospace;letter-spacing:.3em;color:var(--ora);margin-top:10px;}
-  .fmeta p{margin:18px 0 0;font-size:16px;font-weight:300;font-style:italic;line-height:1.65;color:var(--body);}
-  .fmeta p b{font-style:normal;font-weight:500;color:var(--ora);}
-  .fmeta .spec2{margin-top:24px;border-top:1.5px solid var(--ink);}
-  .fmeta .spec2 .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(22,15,6,.3);font:400 10.5px/1.45 'Courier Prime',monospace;letter-spacing:.11em;text-transform:uppercase;}
-  .fmeta .spec2 .k{color:var(--dim);}
 
   /* ---------- ACT IV · showcase (dark velvet) ---------- */
   #showcase{background:
     radial-gradient(70% 46% at 50% 12%, rgba(233,185,138,.12), transparent 62%),
     linear-gradient(#20160e, #170f09 46%, #120c07);
-    border-top:1.5px solid #000;border-bottom:1.5px solid #000;color:#efe6d0;}
-  #showcase .step{color:#e0965a;}
+    border-top:1.5px solid #000;border-bottom:1.5px solid #000;color:#efe6d0;overflow:hidden;}
   #showcase h2{color:#f4ecd6;text-shadow:2px 0 rgba(192,90,38,.28),-2px 0 rgba(47,125,128,.2);}
-  #showcase .lead{color:#cdbfa2;}
-  #showcase .lead b{color:#e0965a;}
-  .vitrine{position:relative;width:min(400px,86vw);margin:74px auto 0;}
+  .vitrine{position:relative;width:min(480px, 86vw, calc((100vh - 150px) * 9 / 16));margin:64px auto 0;}
   .vitrine .spot{position:absolute;left:50%;bottom:96%;transform:translateX(-50%);width:170%;aspect-ratio:1.6;pointer-events:none;background:radial-gradient(50% 100% at 50% 100%, rgba(238,214,166,.16), transparent 70%);}
   .vitrine .case{position:relative;border:1.5px solid #000;border-radius:2px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px rgba(0,0,0,.95), 0 0 0 8px #2c2013, 0 0 0 9.5px rgba(176,141,62,.7), 0 0 60px rgba(233,185,138,.12);aspect-ratio:9/16;}
   .vitrine video{width:100%;height:100%;object-fit:cover;display:block;}
   .vitrine .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg, transparent 42%, rgba(255,255,255,.13) 47%, rgba(255,255,255,.02) 52%, transparent 56%);background-size:280% 100%;background-position:110% 0;animation:sheenmove 7s ease-in-out infinite;}
   @keyframes sheenmove{0%,55%{background-position:120% 0;}85%,100%{background-position:-40% 0;}}
-  .vitrine .pedestal{margin:0 -14px;height:64px;background:linear-gradient(#3a2a18, #241708 70%);border:1.5px solid #000;border-top-width:6px;border-radius:2px;box-shadow:0 24px 40px -18px rgba(0,0,0,.9), inset 0 2px 0 rgba(233,185,138,.25);display:grid;place-items:center;}
-  .vitrine .pedestal span{font:700 10px/1 'Courier Prime',monospace;letter-spacing:.34em;text-transform:uppercase;color:#e6c26b;text-shadow:0 1px 2px #000;}
-  .vitfoot{margin:44px auto 0;max-width:560px;text-align:center;font-style:italic;font-weight:300;font-size:15.5px;line-height:1.65;color:#cdbfa2;}
-  .vitfoot b{font-style:normal;font-weight:500;color:#e0965a;}
+  .vitrine .pedestal{margin:0 -14px;height:56px;background:linear-gradient(#3a2a18, #241708 70%);border:1.5px solid #000;border-top-width:6px;border-radius:2px;box-shadow:0 24px 40px -18px rgba(0,0,0,.9), inset 0 2px 0 rgba(233,185,138,.25);}
 
   /* ---------- coda ---------- */
-  #coda{padding:110px 40px 130px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;}
+  #coda{padding:90px 40px 110px;display:flex;flex-direction:column;align-items:center;gap:30px;text-align:center;}
   #coda .seal{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-family:'Spectral',serif;font-size:32px;font-weight:700;color:#fff;background:radial-gradient(circle at 34% 26%, #e08a4e, var(--ora) 52%, #5e2708);border:2.5px solid #f4ecd6;box-shadow:0 0 0 2px #000, 6px 6px 0 rgba(42,32,20,.25);text-shadow:0 1px 2px rgba(0,0,0,.6);}
-  #coda .fin{font:400 11px/1 'Courier Prime',monospace;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);}
-  #coda p{margin:0;max-width:46ch;font-style:italic;font-weight:300;font-size:16px;line-height:1.65;color:var(--body);}
-  #coda a.backdeck{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:15px 28px;border-radius:2px;text-decoration:none;font:700 12px/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#f4ecd6;background:var(--ink);box-shadow:3px 3px 0 var(--ora);transition:transform .25s,box-shadow .25s;}
+  #coda a.backdeck{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:2px;text-decoration:none;font:700 12px/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#f4ecd6;background:var(--ink);box-shadow:3px 3px 0 var(--ora);transition:transform .25s,box-shadow .25s;}
   #coda a.backdeck:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ora);}
 
   /* ---------- responsive ---------- */
   @media (max-width:1080px){
-    .spraylab{grid-template-columns:290px minmax(0,1fr);gap:36px;}
-    #faceup .fgrid{grid-template-columns:minmax(0,1fr) 320px;gap:40px;}
+    .boothstage{gap:28px;}
   }
   @media (max-width:860px){
     nav.sitenav{padding:14px 18px 12px;}
     .navlinks{display:none;}
     #hamb{display:flex;}
-    #hero{padding:52px 20px 78px;}
-    #ghostkanji{display:none;}
-    .rack{flex-wrap:wrap;justify-content:center;}
-    .act{padding:76px 18px 84px;}
-    .co .lbl{display:none;}
-    .co .pin{animation-duration:2s;}
-    .fitfoot{flex-direction:column;align-items:flex-start;gap:8px;}
-    .fittag{font-size:8.5px;padding:5px 8px;letter-spacing:.12em;}
-    .fittag.tr{top:auto;bottom:14px;}
-    .spraylab{grid-template-columns:1fr;gap:32px;}
-    .labmeta{position:static;order:2;}
-    .labmeta .mt,.labmeta h3,.labmeta .jp,.spec,.chips,.labnote{display:none;}
-    .labbtns{margin-top:0;}
-    .spraywrap{order:1;cursor:none;}
-    #faceup .fgrid{grid-template-columns:1fr;gap:40px;}
-    .lo-tag.a{top:0;} .lo-tag.b{bottom:4%;}
-    .docket{gap:18px;}
-    .pola{flex:0 1 46%;}
+    #hero{padding:52px 20px 56px;}
+    .act{padding:64px 18px 72px;}
+    #kit .fitstage,.loupe{margin-top:32px;}
+    .boothstage{grid-template-columns:1fr 1fr;grid-template-areas:"p1 p2" "bc bc";gap:30px 18px;margin-top:40px;}
+    .pola{padding:7px 7px 20px;}
+    .pola.p1,.pola.p2{justify-self:center;}
+    .boothcol{width:100%;}
+    .vitrine{margin-top:44px;}
+    #coda{padding:70px 20px 90px;}
   }
   @media (prefers-reduced-motion:reduce){
     .rv{transition:none;opacity:1;transform:none;}
-    #scrollhint .v,.co .pin,.vitrine .sheen{animation:none;}
+    .vitrine .sheen{animation:none;}
     html{scroll-behavior:auto;}
   }
 </style>
@@ -284,10 +206,7 @@
 <header id="hero">
   <canvas id="mist" aria-hidden="true"></canvas>
   <div class="freckles" aria-hidden="true"></div>
-  <div id="ghostkanji" aria-hidden="true">塗装工程</div>
-  <div class="hero-eyebrow rv in"><span>✦</span> Sculptures <span>✦</span></div>
   <h1>The Paint Booth</h1>
-  <div id="scrollhint"><span>scroll — the colour comes later</span><span class="v">✦</span></div>
 </header>
 
 <main>
@@ -295,32 +214,14 @@
 <!-- ================= ACT I · THE KIT ================= -->
 <section id="kit" class="act" aria-label="Step one, the kit">
   <div class="actwrap">
-    <div class="step rv"><span class="kseal">組</span><span>Step 01 · Karigumi — the test fit</span><span class="rule"></span></div>
-    <h2 class="rv d1">Sixty-two pieces of a dress</h2>
-    <p class="lead rv d2">A garage kit begins as a boxful of resin — drills of hair, tiers of skirt,
-      a bow bigger than her head, roses by the dozen. Everything is washed, pinned and dry-fitted
-      <b>before a single drop of paint</b>. Drag the seam to assemble her.</p>
+    <h2 class="rv">Pieces of a dress</h2>
 
-    <div class="fitstage rv d2">
+    <div class="fitstage rv d1">
       <div class="fitbox" id="fitbox">
         <img id="img-parts" src="assets/sculpt/web/alice-parts.webp" alt="Resin kit parts of a gowned figure laid out on a cutting mat">
         <img id="img-built" src="assets/sculpt/web/alice-built.webp" alt="The same figure dry-fitted and standing, unpainted white resin" aria-hidden="true">
-
-        <div class="co" style="left:27%;top:16%;"><span class="pin"></span><span class="lbl"><b>gown, tiered</b>lace printed in place</span></div>
-        <div class="co drop" style="left:20%;top:71%;"><span class="pin"></span><span class="lbl"><b>back ribbon</b>oversized · ×1</span></div>
-        <div class="co drop" style="left:53%;top:74%;"><span class="pin"></span><span class="lbl"><b>hair · four falls</b>plus fringe &amp; ears</span></div>
-        <div class="co" style="left:36%;top:44%;"><span class="pin"></span><span class="lbl"><b>cuffs &amp; frills</b>×8, do not mix up</span></div>
-        <div class="co flip" style="left:57%;top:33%;"><span class="pin"></span><span class="lbl"><b>rose sprigs</b>×9 · fragile</span></div>
-        <div class="co flip" style="left:84%;top:50%;"><span class="pin"></span><span class="lbl"><b>base · stockings</b>pinned for the booth</span></div>
-
-        <div class="fittag tl" id="tag-parts">exploded <span class="o">·</span> 62 parts</div>
-        <div class="fittag tr" id="tag-built" style="opacity:.35;">test fit <span class="o">·</span> no glue yet</div>
         <div class="fithandle" id="fithandle"><span class="knob">⇆</span></div>
         <input id="fitrange" type="range" min="0" max="100" value="88" step="0.1" aria-label="Assembly slider — drag left to see the kit dry-fitted">
-      </div>
-      <div class="fitfoot">
-        <span>alice · rose gown — resin garage kit <span class="o">✦</span> 2026·05·16 → 05·17</span>
-        <span>drag <span class="o">⇆</span> to test-fit</span>
       </div>
     </div>
   </div>
@@ -329,99 +230,50 @@
 <!-- ================= ACT II · THE BOOTH ================= -->
 <section id="booth" class="act" aria-label="Steps two and three, surfacer and paint">
   <div class="actwrap">
-    <div class="step rv"><span class="kseal">塗</span><span>Step 02 · Surfacer — Step 03 · Colour</span><span class="rule"></span></div>
-    <h2 class="rv d1">Inside the spray booth</h2>
-    <p class="lead rv d2">First the whole figure disappears under <b>grey surfacer</b> — it shows every seam,
-      every sin, and gives the colour something to bite. Then, coat by thin coat, she comes back.
-      This part is yours: <b>hold the airbrush</b>.</p>
-    <div class="hazard rv d3" aria-hidden="true"></div>
+    <h2 class="rv">Inside the spray booth</h2>
+    <div class="hazard rv d1" aria-hidden="true"></div>
 
-    <div class="docket">
-      <figure class="pola rv"><img src="assets/sculpt/web/tanya-primer-1.webp" alt="Figure of a saluting soldier fully coated in grey surfacer, three-quarter view"><figcaption><span>surfacer record 01</span><span>04·05</span></figcaption></figure>
-      <figure class="pola rv d1"><img src="assets/sculpt/web/tanya-primer-2.webp" alt="The same grey-primed figure from the front, on a plinth"><figcaption><span>surfacer record 02</span><span>04·05</span></figcaption></figure>
-    </div>
+    <div class="boothstage">
+      <figure class="pola p1 rv d1"><img src="assets/sculpt/web/tanya-primer-1.webp" alt="Figure of a saluting soldier fully coated in grey surfacer, three-quarter view"></figure>
 
-    <div class="spraylab">
-      <div class="labmeta rv">
-        <div class="mt"><span>Subject on the turntable</span><span class="rule"></span></div>
-        <h3>Tanya von Degurechaff</h3>
-        <div class="jp">幼女戦記 · サルーテ</div>
-        <div class="spec">
-          <div class="row"><span class="k">Kit</span><span class="v">resin bust w/ plinth</span></div>
-          <div class="row"><span class="k">Undercoat</span><span class="v">grey surfacer 1500</span></div>
-          <div class="row"><span class="k">Colour</span><span class="v">brushed acrylics</span></div>
-          <div class="row"><span class="k">Sessions</span><span class="v">04·05 → 04·25</span></div>
-        </div>
-        <div class="chips" aria-hidden="true">
-          <span class="chip"><i style="--c:#4c5747;"></i>feldgrau</span>
-          <span class="chip"><i style="--c:#b08d3e;"></i>brass</span>
-          <span class="chip"><i style="--c:#d9c375;"></i>flax</span>
-          <span class="chip"><i style="--c:#5d3a2e;"></i>leather</span>
-          <span class="chip"><i style="--c:#d9a184;"></i>skin</span>
-        </div>
-        <p class="labnote">Sweep your cursor over her — <b>each pass strips the grey</b> and lays the colour
-          down, the same way the real coats went on: never all at once.</p>
-        <div class="labbtns">
-          <button class="lbtn solid" id="btn-auto">✦ Spray it for me</button>
-          <button class="lbtn" id="btn-reprime">Re-prime</button>
-        </div>
-        <div class="meter">
-          <div class="mlbl"><span>coat coverage</span><span id="covpct">0%</span></div>
-          <div class="bar"><div class="fill" id="covfill"></div></div>
-        </div>
-      </div>
-
-      <div class="rv d1">
+      <div class="boothcol rv">
         <div class="spraywrap" id="spraywrap">
           <img class="artpaint" src="assets/sculpt/web/tanya-paint.webp" alt="The finished figure — field-grey uniform, brass details, painted face, saluting on a plinth with an engraved plaque">
           <canvas id="primerCv" aria-hidden="true"></canvas>
           <canvas id="mistCv" aria-hidden="true"></canvas>
-          <div class="boothtag tl">booth cam <span class="o">·</span> live</div>
-          <div class="boothtag br"><span class="o">✦</span> airbrush armed</div>
-          <div id="coatstamp">Coat complete<small>塗装完了 · well sprayed</small></div>
           <div id="nozzle"><div class="ring"></div></div>
         </div>
+        <div class="labbtns">
+          <button class="lbtn solid" id="btn-auto">Spray</button>
+          <button class="lbtn" id="btn-reprime">Re-prime</button>
+          <div class="meter" aria-label="Coat coverage">
+            <div class="bar"><div class="fill" id="covfill"></div></div>
+            <span id="covpct">0%</span>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <p class="plaquenote rv">She earned her plinth — and the engraving came last, after the final matte coat.<br>
-      <span class="brass">Tanya von Degurechaff · 1913 – xxxx</span></p>
+      <figure class="pola p2 rv d2"><img src="assets/sculpt/web/tanya-primer-2.webp" alt="The same grey-primed figure from the front, on a plinth"></figure>
+    </div>
   </div>
 </section>
 
 <!-- ================= ACT III · FACE-UP ================= -->
 <section id="faceup" class="act" aria-label="Step four, painting the face">
   <div class="actwrap">
-    <div class="step rv"><span class="kseal">面</span><span>Step 04 · Mensou — the face-up</span><span class="rule"></span></div>
-    <h2 class="rv d1">A canvas smaller than a fingernail</h2>
+    <h2 class="rv">A canvas smaller than a fingernail</h2>
 
-    <div class="fgrid">
-      <div class="loupe rv d1">
-        <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="47.6" fill="none" stroke="rgba(22,15,6,.55)" stroke-width=".5" stroke-dasharray=".22 4.767" pathLength="300"/>
-          <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(192,90,38,.5)" stroke-width=".3" stroke-dasharray="8 67" pathLength="300"/>
-          <line x1="50" y1="1" x2="50" y2="7" stroke="rgba(22,15,6,.7)" stroke-width=".6"/>
-          <line x1="50" y1="93" x2="50" y2="99" stroke="rgba(22,15,6,.7)" stroke-width=".6"/>
-          <line x1="1" y1="50" x2="7" y2="50" stroke="rgba(22,15,6,.7)" stroke-width=".6"/>
-          <line x1="93" y1="50" x2="99" y2="50" stroke="rgba(22,15,6,.7)" stroke-width=".6"/>
-        </svg>
-        <div class="glass">
-          <video src="assets/sculpt/facepaint.mp4" poster="assets/sculpt/web/facepaint-poster.webp" muted loop playsinline preload="none"></video>
-        </div>
-        <div class="lo-tag a"><b>loupe</b> · ×10</div>
-        <div class="lo-tag b">iris ring — <b>0.1 mm</b> liner</div>
-      </div>
-      <div class="fmeta rv d2">
-        <div class="fm-jp">面相筆 · ひと息ひと筆</div>
-        <p>The face is painted last, and it decides everything. Eyes go on with a
-          <b>000 mensou brush</b> — lash line, iris ring, a pin-point of white light —
-          each stroke timed to the pause between two breaths. If it slips,
-          the whole face is wiped back to resin and begun again.</p>
-        <div class="spec2">
-          <div class="row"><span class="k">Canvas</span><span class="v">≈ 18 mm face</span></div>
-          <div class="row"><span class="k">Brush</span><span class="v">000 sable · liner</span></div>
-          <div class="row"><span class="k">Attempts</span><span class="v">as many as it takes</span></div>
-        </div>
+    <div class="loupe rv d1">
+      <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="47.6" fill="none" stroke="rgba(22,15,6,.55)" stroke-width=".5" stroke-dasharray=".22 4.767" pathLength="300"/>
+        <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(192,90,38,.5)" stroke-width=".3" stroke-dasharray="8 67" pathLength="300"/>
+        <line x1="50" y1="1" x2="50" y2="7" stroke="rgba(22,15,6,.7)" stroke-width=".6"/>
+        <line x1="50" y1="93" x2="50" y2="99" stroke="rgba(22,15,6,.7)" stroke-width=".6"/>
+        <line x1="1" y1="50" x2="7" y2="50" stroke="rgba(22,15,6,.7)" stroke-width=".6"/>
+        <line x1="93" y1="50" x2="99" y2="50" stroke="rgba(22,15,6,.7)" stroke-width=".6"/>
+      </svg>
+      <div class="glass">
+        <video src="assets/sculpt/facepaint.mp4" poster="assets/sculpt/web/facepaint-poster.webp" muted loop playsinline preload="none"></video>
       </div>
     </div>
   </div>
@@ -430,30 +282,23 @@
 <!-- ================= ACT IV · SHOWCASE ================= -->
 <section id="showcase" class="act" aria-label="Step five, the finished figure">
   <div class="actwrap">
-    <div class="step rv"><span class="kseal">完</span><span>Step 05 · Kansei — the showcase</span><span class="rule"></span></div>
-    <h2 class="rv d1">Under glass, at last</h2>
-    <p class="lead rv d2">Weeks of resin dust and thinner fumes, for this: a figure that turns in the light
-      wearing <b>every colour she was owed</b>.</p>
+    <h2 class="rv">Under glass, at last</h2>
 
-    <div class="vitrine rv d2">
+    <div class="vitrine rv d1">
       <div class="spot" aria-hidden="true"></div>
       <div class="case">
         <video src="assets/sculpt/miku.mp4" poster="assets/sculpt/web/miku-poster.webp" muted loop playsinline preload="none"></video>
         <div class="sheen" aria-hidden="true"></div>
       </div>
-      <div class="pedestal"><span>MIKU · 塗装済</span></div>
+      <div class="pedestal" aria-hidden="true"></div>
     </div>
-    <p class="vitfoot rv">Hair built strand over strand, then brushed with layered teals —
-      <b>bow, drills and all</b> — and a face that finally looks back.</p>
   </div>
 </section>
 
 <!-- ================= CODA ================= -->
 <footer id="coda">
-  <div class="seal rv">塗</div>
-  <div class="fin rv d1">fin · the booth goes quiet</div>
-  <p class="rv d2">Somewhere on the desk there is already another box of white resin, waiting to be someone.</p>
-  <a class="backdeck rv d3" href="index.html">← Back to the deck</a>
+  <div class="seal rv" aria-hidden="true">塗</div>
+  <a class="backdeck rv d1" href="index.html">← Back</a>
 </footer>
 
 </main>
@@ -527,18 +372,10 @@ addEventListener('load', () => setTimeout(() => document.body.classList.add('pai
   const range = document.getElementById('fitrange');
   const built = document.getElementById('img-built');
   const handle = document.getElementById('fithandle');
-  const tagBuilt = document.getElementById('tag-built');
-  const tagParts = document.getElementById('tag-parts');
-  const cos = document.querySelectorAll('#fitbox .co');
   function apply(){
     const v = +range.value;           // seam position; built fills v%..100% (right side)
     built.style.clipPath = `inset(0 0 0 ${v}%)`;
     handle.style.left = v + '%';
-    const built_pct = 100 - v;
-    const fade = Math.max(0, 1 - built_pct/45);
-    cos.forEach(c => c.style.opacity = fade);
-    tagBuilt.style.opacity = .35 + .65 * Math.min(1, built_pct/60);   // brightens as she assembles
-    tagParts.style.opacity = .35 + .65 * Math.min(1, v/60);           // dims as she assembles
   }
   range.addEventListener('input', apply);
   apply();
@@ -597,7 +434,7 @@ addEventListener('load', () => setTimeout(() => document.body.classList.add('pai
     sample = document.createElement('canvas');
     sample.width = 150; sample.height = 200;
     const s = Math.max(150/img.naturalWidth, 200/img.naturalHeight);
-    sample.getContext('2d').drawImage(img, (150-img.naturalWidth*s)/2, (200-img.naturalHeight*s)/2, img.naturalWidth*s, img.naturalHeight*s);
+    sample.getContext('2d', {willReadFrequently:true}).drawImage(img, (150-img.naturalWidth*s)/2, (200-img.naturalHeight*s)/2, img.naturalWidth*s, img.naturalHeight*s);
     ready = true;
   };
 
